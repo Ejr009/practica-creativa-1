@@ -115,6 +115,3 @@ python3 -m unittest discover -s tests -v
 
 Para las pruebas reales en UDS, comprobar `sudo virsh list --all`, `cloud-init status`, conectividad IP entre las VMs, persistencia después de `stop`/`start` y ausencia de recursos generados después de `undefine`. Las pruebas unitarias emplean mocks, por lo que no sustituyen la validación real en el laboratorio.
 
-## Colaboración y entrega
-
-La rama `main` mantiene la versión revisada; las mejoras se integran mediante ramas y pull requests. La entrega oficial consiste en el código empaquetado en un ZIP/TGZ en Moodle y una defensa oral. Todos los integrantes deben comprender y poder explicar el código; no se deben incluir imágenes de VM, archivos temporales ni credenciales.
