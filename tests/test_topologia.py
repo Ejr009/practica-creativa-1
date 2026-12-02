@@ -40,7 +40,7 @@ class Topologia(EscenarioTestCase):
         for n in (1, 2, 3):
             self.assertIn(f"server s{n} 10.0.10.{65 + n}:80 check", cfg)
         self.assertIn("bind *:8404", cfg)
-        self.assertEqual(services("fw", 3), {})
+        self.assertEqual(services("c1", 3), {})
 
 
 class FicherosVm(EscenarioTestCase):

@@ -4,7 +4,7 @@ Automatización en Python del escenario de la Práctica 2 mediante KVM/libvirt, 
 
 ## Estado
 
-Implementación obligatoria RQ1–RQ10 completada. Probada en UDS con todas las configuraciones de 1 a 5 servidores (despliegue, conectividad IP, apagado, reinicio, persistencia y limpieza), además de 25 pruebas automáticas. Opcionales implementados: `monitor`, Apache + HAProxy automáticos, interfaz de gestión de HAProxy y `start`/`stop` por VM (las nuevas aún sin validar en UDS). Pendiente: filtrado en FW (ufw).
+Implementación obligatoria RQ1–RQ10 completada y probada en UDS con 5 servidores (despliegue, conectividad IP, balanceo, apagado, reinicio y limpieza), además de 25 pruebas automáticas. Opcionales implementados: `monitor`, Apache + HAProxy automáticos, interfaz de gestión de HAProxy y `start`/`stop` por VM.
 
 ## Topología y direccionamiento
 
@@ -51,7 +51,7 @@ S1–S5 existen según `num_servers` (1 a 5). Todas las interfaces usan prefijo 
 | S1–S5 | eth0 RED3 `.66`–`.70` | por defecto vía `10.0.10.65` (LB) | no |
 | Host | bridge RED1 `.3` | `10.0.10.128/26` y `10.0.10.64/26` vía `10.0.10.1` (FW) | — |
 
-Cada sistema sale por su vecino: C1 y el host usan FW, FW llega a RED3 a través de LB, LB vuelve a RED1 a través de FW y los servidores usan LB. El filtrado en FW (ufw) no está implementado.
+Cada sistema sale por su vecino: C1 y el host usan FW, FW llega a RED3 a través de LB, LB vuelve a RED1 a través de FW y los servidores usan LB.
 
 ## Archivos
 

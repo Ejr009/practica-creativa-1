@@ -122,7 +122,14 @@ for i in 1 2 3 4; do curl -s http://10.0.10.130/; done
 python3 auto-p2.py start s1
 ```
 
-Con `s1` apagada, `monitor` la muestra `shut off` y el balanceador sigue sirviendo con los demás. Tras `start s1` (espera 1 minuto), vuelve a aparecer.
+Con `s1` apagada, `monitor` la muestra `shut off` y el balanceador sigue sirviendo con los demás. Para ver que **HAProxy se da cuenta y la saca del grupo**:
+
+```bash
+sleep 10
+curl -s "http://10.0.10.130:8404/stats;csv" | cut -d, -f1,2,18 | grep -E "^servers"
+```
+
+`s1` debe salir `DOWN` y el resto `UP`. Tras `start s1` (espera 1 minuto), vuelve a `UP` y a aparecer en el reparto.
 
 ## 7. Parar todo y comprobar la persistencia
 
